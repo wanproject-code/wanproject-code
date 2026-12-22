@@ -1,0 +1,116 @@
+name: WanProject Profile Command Center
+
+on:
+  schedule:
+    - cron: '17 16 * * *' # 00:17 MYT (UTC+8)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Auto rotates by Malaysia calendar date; others are manual previews.'
+        type: choice
+        default: auto
+        options: [auto, pacman, shooter, city]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-command-center
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Select today's arcade
+        id: rotation
+        env:
+          ROTATION_MODE: ${{ inputs.mode || 'auto' }}
+        run: python3 scripts/profile.py select
+      - name: Build real telemetry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 scripts/telemetry.py
+      - name: Generate Pac-Man
+        if: steps.rotation.outputs.game == 'pacman'
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: pacman
+      - name: Prepare Pac-Man image
+        if: steps.rotation.outputs.game == 'pacman'
+        run: cp dist/pacman-contribution-graph-dark.svg assets/pacman.svg
+      - name: Set up Python for Space Shooter
+        if: steps.rotation.outputs.game == 'shooter'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Space Shooter (no automatic commits)
+        if: steps.rotation.outputs.game == 'shooter'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: |
+          python -m pip install 'gh-space-shooter==2.0.5'
+          gh-space-shooter "$PROFILE_USER" --output assets/space-shooter.gif --strategy random --fps 25
+      - name: Generate purple and gold 3D contribution graph
+        if: steps.rotation.outputs.game == 'city'
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: 3d-settings.json
+      - name: Prepare 3D image
+        if: steps.rotation.outputs.game == 'city'
+        run: cp profile-3d-contrib/profile-wanproject.svg assets/contribution-3d.svg
+      - name: Update README arcade section and prepare artifact
+        env:
+          SELECTED_GAME: ${{ steps.rotation.outputs.game }}
+          LOCAL_DATE: ${{ steps.rotation.outputs.date }}
+        run: python3 scripts/profile.py package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-profile
+          path: publish/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-profile
+          path: generated
+      - name: Publish generated files only
+        run: |
+          set -euo pipefail
+          cp generated/README.md README.md
+          cp generated/assets/telemetry.svg assets/telemetry.svg
+          # Keep only today's arcade image in the working tree. Git history is preserved.
+          for file in pacman.svg space-shooter.gif contribution-3d.svg; do
+            if [ -f "generated/assets/$file" ]; then
+              cp "generated/assets/$file" "assets/$file"
+            else
+              rm -f "assets/$file"
+            fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md assets/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore(profile): refresh daily telemetry and arcade'
+          # No force push: concurrent manual edits cause a safe failure instead of being overwritten.
+          git push origin "HEAD:${GITHUB_REF_NAME}"

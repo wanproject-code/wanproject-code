@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/publish/
+/generated/
+/dist/
+/profile-3d-contrib/
+.env

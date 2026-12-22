@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "profile-wanproject.svg",
+  "backgroundColor": "#100c16",
+  "foregroundColor": "#e8ddf7",
+  "strongColor": "#f0cf87",
+  "weakColor": "#ac94ca",
+  "radarColor": "#a78bfa",
+  "contribColors": ["#241b31", "#493067", "#8054b4", "#b28aef", "#e1bd70"],
+  "growingAnimation": true
+}
