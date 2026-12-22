@@ -20,7 +20,9 @@ Building software, exploring new technologies, and turning ideas into working pr
 ## 🎮 Contribution Arcade
 
 <!-- ARCADE:START -->
-**SYSTEM INITIALIZING** — Run the profile workflow to generate today's contribution display.
+**NOW SHOWING // Pac-Man** · 2026-12-22 MYT
+
+<img src="./assets/pacman.svg" alt="Pac-Man contribution animation" width="100%" />
 <!-- ARCADE:END -->
 
 <sub>Daily rotation: Pac-Man → Space Shooter → 3D Contribution Graph. Games are animations, not keyboard-controlled games.</sub>
