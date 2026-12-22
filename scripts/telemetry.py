@@ -99,7 +99,7 @@ def render(time_counts, days, languages, repos, now):
     groups = [('01 / Commit Time Distribution', list(time_counts.items()), commit_total, 'commits'),
               ('02 / Productivity by Day', list(days.items()), commit_total, 'commits'),
               ('03 / Language Distribution', lang_rows, lang_total, 'repos')]
-    height = 172 + sum(59 + len(rows)*30 for _, rows, _, _ in groups)
+    height = 104 + sum(59 + len(rows)*30 for _, rows, _, _ in groups)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" viewBox="0 0 1000 {height}" role="img" aria-label="Activity and Language Telemetry">',
              '<defs><linearGradient id="bar"><stop stop-color="#8655cd"/><stop offset="1" stop-color="#e3be76"/></linearGradient></defs>',
              f'<rect x="1" y="1" width="998" height="{height-2}" rx="15" fill="#100c16" stroke="#56376d"/>']
@@ -124,8 +124,6 @@ def render(time_counts, days, languages, repos, now):
                 parts.append(f'<rect x="435" y="{yy-13}" width="{405*percentage/100:.2f}" height="15" rx="4" fill="url(#bar)"/>')
             text(955, yy, f'{percentage:6.2f}%', 16, '#f0cf87', anchor='end')
         y += boxh + 15
-    text(26, y+8, 'Morning 06–11  /  Daytime 12–17  /  Evening 18–23  /  Night 00–05', 13, '#ac94ca')
-    text(26, y+30, f'Updated {now.astimezone(TZ):%Y-%m-%d %H:%M} MYT • Language shares use classified repositories only.', 13, '#ac94ca')
     parts.append('</svg>')
     return '\n'.join(parts) + '\n'
 

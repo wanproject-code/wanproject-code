@@ -25,13 +25,12 @@ def game_for(day, mode='auto'):
     return mode
 
 
-def update_readme(text, game, day):
-    name, filename, alt = GAMES[game]
+def update_readme(text, game):
+    _, filename, alt = GAMES[game]
     if text.count(START) != 1 or text.count(END) != 1:
         raise ValueError('README must contain exactly one ARCADE:START and ARCADE:END marker.')
     pattern = re.escape(START) + r'.*?' + re.escape(END)
-    block = (f'{START}\n**NOW SHOWING // {name}** · {day} MYT\n\n'
-             f'<img src="./assets/{filename}" alt="{alt}" width="100%" />\n{END}')
+    block = f'{START}\n<img src="./assets/{filename}" alt="{alt}" width="100%" />\n{END}'
     updated, n = re.subn(pattern, lambda _: block, text, flags=re.S)
     if n != 1:
         raise ValueError('Arcade markers must be in the correct order.')
@@ -53,7 +52,7 @@ def package(game, day, root=Path('.')):
     for f in (source, telemetry):
         shutil.copyfile(f, out / 'assets' / f.name)
     text = (root / 'README.md').read_text(encoding='utf-8')
-    (out / 'README.md').write_text(update_readme(text, game, day), encoding='utf-8')
+    (out / 'README.md').write_text(update_readme(text, game), encoding='utf-8')
 
 
 if __name__ == '__main__':

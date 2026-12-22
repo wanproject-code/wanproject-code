@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="709" viewBox="0 0 1000 709" role="img" aria-label="Activity and Language Telemetry">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="641" viewBox="0 0 1000 641" role="img" aria-label="Activity and Language Telemetry">
 <defs><linearGradient id="bar"><stop stop-color="#8655cd"/><stop offset="1" stop-color="#e3be76"/></linearGradient></defs>
-<rect x="1" y="1" width="998" height="707" rx="15" fill="#100c16" stroke="#56376d"/>
+<rect x="1" y="1" width="998" height="639" rx="15" fill="#100c16" stroke="#56376d"/>
 <text x="26" y="36" fill="#e3be76" font-family="monospace" font-size="24" font-weight="bold" text-anchor="start">ACTIVITY &amp; LANGUAGE TELEMETRY</text>
 <text x="26" y="62" fill="#c1abd9" font-family="monospace" font-size="15" font-weight="normal" text-anchor="start">2 authored commits  /  1 public repositories  /  1 language-classified</text>
 <text x="26" y="85" fill="#ac94ca" font-family="monospace" font-size="14" font-weight="normal" text-anchor="start">Rolling 365 days • MYT (UTC+8) • public owned non-fork repositories</text>
@@ -61,6 +61,4 @@
 <rect x="435" y="591" width="405" height="15" rx="4" fill="#30233e"/>
 <rect x="435" y="591" width="405.00" height="15" rx="4" fill="url(#bar)"/>
 <text x="955" y="604" fill="#f0cf87" font-family="monospace" font-size="16" font-weight="normal" text-anchor="end">100.00%</text>
-<text x="26" y="649" fill="#ac94ca" font-family="monospace" font-size="13" font-weight="normal" text-anchor="start">Morning 06–11  /  Daytime 12–17  /  Evening 18–23  /  Night 00–05</text>
-<text x="26" y="671" fill="#ac94ca" font-family="monospace" font-size="13" font-weight="normal" text-anchor="start">Updated 2026-12-22 16:50 MYT • Language shares use classified repositories only.</text>
 </svg>
