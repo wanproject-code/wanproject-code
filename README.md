@@ -12,5 +12,5 @@
 ## 🎮 Contribution Arcade
 
 <!-- ARCADE:START -->
-<img src="./assets/space-shooter.gif" alt="Space Shooter contribution animation" width="100%" />
+<img src="./assets/contribution-3d.svg" alt="Purple and gold 3D contribution graph" width="100%" />
 <!-- ARCADE:END -->
